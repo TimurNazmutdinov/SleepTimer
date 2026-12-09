@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Значок на экране</title>
+<style>body{margin:0;padding:20px;background:#D9D2C8;font:15px sans-serif;color:#333}.r{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}svg{display:block;margin-bottom:6px}</style>
+<h3>Модель значка как на Samsung (маска-«сквиркл», размер 56 и крупно)</h3>
+<svg width="0" height="0"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF3D8"/></linearGradient>
+<linearGradient id="mg" gradientUnits="userSpaceOnUse" x1="30" y1="20" x2="80" y2="90"><stop offset="0" stop-color="#FFD15C"/><stop offset=".5" stop-color="#F0A81C"/><stop offset="1" stop-color="#C97D08"/></linearGradient>
+<clipPath id="sq"><path d="M54 0C94 0 108 14 108 54S94 108 54 108 0 94 0 54 14 0 54 0Z"/></clipPath>
+<symbol id="ic" viewBox="0 0 108 108"><g clip-path="url(#sq)"><rect width="108" height="108" fill="url(#bg)"/>
+<g transform="translate(-5 3) translate(59 51) scale(.72) translate(-59 -51)">
+<g fill="#4A2800"><path transform="translate(2 5)" opacity=".08" d="M58 22A33 33 0 1 0 80 80A28 28 0 0 1 58 22Z"/><path transform="translate(1.4 3.6)" opacity=".14" d="M58 22A33 33 0 1 0 80 80A28 28 0 0 1 58 22Z"/><path transform="translate(.8 2)" opacity=".19" d="M58 22A33 33 0 1 0 80 80A28 28 0 0 1 58 22Z"/></g>
+<path fill="url(#mg)" d="M58 22A33 33 0 1 0 80 80A28 28 0 0 1 58 22Z"/>
+<g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(.8 2)" stroke="#4A2800" stroke-opacity=".4"><path d="M65 48H76Q80.5 48 77.5 51.5L68 60.5Q64.5 64 69.5 64H80"/><path transform="translate(36.5 -3.6) scale(.7)" d="M65 48H76Q80.5 48 77.5 51.5L68 60.5Q64.5 64 69.5 64H80"/></g><g stroke="#C47F0A"><path d="M65 48H76Q80.5 48 77.5 51.5L68 60.5Q64.5 64 69.5 64H80"/><path transform="translate(36.5 -3.6) scale(.7)" d="M65 48H76Q80.5 48 77.5 51.5L68 60.5Q64.5 64 69.5 64H80"/></g></g></g></g></symbol></defs></svg>
+<div class="r"><div><svg width="56" height="56"><use href="#ic"/></svg>56</div><div><svg width="200" height="200"><use href="#ic"/></svg>крупно</div></div>
+</html>
