@@ -151,14 +151,24 @@ class TimerService : Service() {
             .setOnAudioFocusChangeListener { }
             .build()
         audio.requestAudioFocus(focus)
+        pauseKey()
+        handler.postDelayed({
+            lockScreen()
+            // Держим фокус и нулевую громкость, пока плеер не успокоится.
+            handler.postDelayed({
+                pauseKey()
+            }, 2500)
+            handler.postDelayed({
+                restoreVolume()
+                audio.abandonAudioFocusRequest(focus)
+                stopTimer()
+            }, 20_000)
+        }, 1500)
+    }
+
+    private fun pauseKey() {
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PAUSE))
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PAUSE))
-        handler.postDelayed({
-            restoreVolume()
-            audio.abandonAudioFocusRequest(focus)
-            lockScreen()
-            stopTimer()
-        }, 1500)
     }
 
     private fun lockScreen() {
@@ -196,18 +206,24 @@ class TimerService : Service() {
             this, code, Intent(this, TimerService::class.java).setAction(a),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
+        val v = android.widget.RemoteViews(packageName, R.layout.notif_timer)
+        v.setTextViewText(R.id.n_text, "Осталось " + formatTime(remMs))
+        v.setTextViewText(R.id.n_add, "+${prefs.stepMin} мин")
+        v.setOnClickPendingIntent(R.id.n_add, act(ACTION_ADD, 1))
+        v.setOnClickPendingIntent(R.id.n_stop, act(ACTION_STOP, 2))
         return NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.ic_moon)
+            .setSmallIcon(R.drawable.ic_stat_moon)
+            .setColor(0xFFE0A030.toInt())
             .setContentTitle("Таймер сна")
             .setContentText("Осталось " + formatTime(remMs))
+            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            .setCustomContentView(v)
             .setContentIntent(open)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
             .setShowWhen(false)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-            .addAction(0, "+${prefs.stepMin} мин", act(ACTION_ADD, 1))
-            .addAction(0, "Стоп", act(ACTION_STOP, 2))
             .build()
     }
 }
