@@ -1,0 +1,32 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Значок Таймера сна</title>
+<style>
+body{margin:0;padding:20px;background:#FFF8EC;font:16px sans-serif;color:#4A3520}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end}
+svg{display:block;margin-bottom:8px}
+</style>
+<h2>Значок: полумесяц и zzz, с объёмом</h2>
+<div class="row">
+<div>
+<svg id="big" width="220" height="220" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EB"/><stop offset="1" stop-color="#F6DDAA"/></linearGradient>
+<linearGradient id="moon" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#FFD15C"/><stop offset="0.55" stop-color="#F0A81C"/><stop offset="1" stop-color="#C97D08"/></linearGradient>
+<linearGradient id="zz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D98E0C"/><stop offset="1" stop-color="#A86206"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="1.5" dy="4" stdDeviation="2.6" flood-color="#4A2800" flood-opacity="0.65"/></filter>
+<filter id="shs" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0.8" dy="2" stdDeviation="1.1" flood-color="#4A2800" flood-opacity="0.6"/></filter>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#bg)"/>
+<rect x="1" y="1" width="106" height="106" rx="23" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
+<g filter="url(#sh)">
+<path d="M58 22a33 33 0 1 0 22 58A28 28 0 0 1 58 22z" fill="url(#moon)"/>
+</g>
+<g filter="url(#shs)" fill="none" stroke="#C47F0A" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 47.5H78.5L64.5 63.5H80" stroke-width="3.4"/>
+<path d="M83 30.5H91.5L83.5 40H92.5" stroke-width="2.6"/>
+</g>
+</svg>Новый (объём и тень)</div>
+<div>
+<svg width="48" height="48" viewBox="0 0 108 108"><use href="#big"/></svg>
+</div>
+</div>
+</html>
