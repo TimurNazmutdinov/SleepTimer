@@ -54,4 +54,6 @@ dependencies {
     implementation("androidx.compose.runtime:runtime:1.12.1")
     implementation("androidx.compose.ui:ui:1.12.1")
     implementation("androidx.compose.foundation:foundation:1.12.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.3")
+    testImplementation("junit:junit:4.13.2")
 }
