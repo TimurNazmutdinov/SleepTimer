@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Таймер сна</string>
+    <string name="lock_desc">Только гасит экран, когда таймер закончится. Ничего не читает.</string>
 </resources>

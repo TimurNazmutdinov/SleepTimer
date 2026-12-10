@@ -5,10 +5,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
-import android.app.admin.DevicePolicyManager
-import android.content.ComponentName
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -151,13 +151,19 @@ class TimerService : Service() {
             .setOnAudioFocusChangeListener { }
             .build()
         audio.requestAudioFocus(focus)
-        pauseKey()
+        stopKey()
+        // Экран погас — ещё раз остановить плеер, если он успел запуститься.
+        val off = object : BroadcastReceiver() {
+            override fun onReceive(c: Context?, i: Intent?) {
+                stopKey()
+                handler.postDelayed({ stopKey() }, 700)
+            }
+        }
+        registerReceiver(off, IntentFilter(Intent.ACTION_SCREEN_OFF))
+        screenOff = off
         handler.postDelayed({
-            lockScreen()
-            // Держим фокус и нулевую громкость, пока плеер не успокоится.
-            handler.postDelayed({
-                pauseKey()
-            }, 2500)
+            LockService.lock()
+            handler.postDelayed({ stopKey() }, 2500)
             handler.postDelayed({
                 restoreVolume()
                 audio.abandonAudioFocusRequest(focus)
@@ -166,20 +172,21 @@ class TimerService : Service() {
         }, 1500)
     }
 
-    private fun pauseKey() {
-        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PAUSE))
-        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PAUSE))
+    private var screenOff: BroadcastReceiver? = null
+
+    private fun unregisterScreenOff() {
+        screenOff?.let { try { unregisterReceiver(it) } catch (_: Exception) { } }
+        screenOff = null
     }
 
-    private fun lockScreen() {
-        val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        if (dpm.isAdminActive(ComponentName(this, AdminReceiver::class.java))) {
-            dpm.lockNow()
-        }
+    private fun stopKey() {
+        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_STOP))
+        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_STOP))
     }
 
     private fun stopTimer() {
         handler.removeCallbacksAndMessages(null)
+        unregisterScreenOff()
         restoreVolume()
         TimerState.running = false
         TimerState.remainingMs = 0
@@ -191,6 +198,7 @@ class TimerService : Service() {
 
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
+        unregisterScreenOff()
         restoreVolume()
         TimerState.running = false
         wake?.let { if (it.isHeld) it.release() }

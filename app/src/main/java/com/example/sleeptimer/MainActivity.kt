@@ -88,8 +88,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun isAdmin(): Boolean {
-        val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        return dpm.isAdminActive(ComponentName(this, AdminReceiver::class.java))
+        val on = android.provider.Settings.Secure.getString(
+            contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ) ?: return false
+        return on.contains(packageName + "/" + LockService::class.java.name)
     }
 
     private fun askNotifications() {
@@ -99,13 +101,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestAdmin() {
-        val i = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
-            .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, ComponentName(this, AdminReceiver::class.java))
-            .putExtra(
-                DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                "Нужно только для того, чтобы гасить экран, когда таймер закончится."
-            )
-        startActivity(i)
+        startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
     }
 
     private fun startTimer(min: Int) {
@@ -202,11 +198,11 @@ class MainActivity : ComponentActivity() {
         )
         if (showAdmin) InfoDialog(
             title = "Гасить экран по окончании",
-            text = "Когда таймер закончится, приложение остановит музыку и погасит экран. " +
-                "Чтобы Android разрешил гасить экран, нужно включить для приложения " +
-                "«администратора устройства». Это даёт только одно: гасить экран. " +
-                "Удалять данные или следить за вами приложение не сможет.\n\n" +
-                "Сейчас откроется системное окно: нажмите «Активировать».",
+            text = "Когда таймер закончится, приложение остановит музыку и погасит экран, " +
+                "как кнопка питания. Отпечаток пальца будет работать.\n\n" +
+                "Для этого включите «Таймер сна» в специальных возможностях. " +
+                "Приложение сделает только одно: погасит экран. Ваши данные оно не читает.\n\n" +
+                "Откроется системный список: найдите «Таймер сна» и включите.",
             ok = "Продолжить",
             cancel = "Не сейчас",
             onOk = { showAdmin = false; prefs.adminAsked = true; askNotifications(); requestAdmin() },
